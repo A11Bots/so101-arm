@@ -1,9 +1,13 @@
-"""SO-101 arm, session 1: where is the fingertip, and can the shoulder hold it?
+"""SO-101 arm, session 1: forward kinematics and shoulder holding torque.
 
-Side view only (shoulder, elbow, wrist). Fill in the two functions marked TODO,
-then run the file:  python so101_session1.py
-Needs numpy and matplotlib. It also runs in Google Colab: paste it into a cell.
+Side view only (shoulder, elbow, wrist).
+tip_position:    joint angles -> fingertip position
+shoulder_torque: joint angles and payload -> torque the shoulder needs to hold still
 
+Run:  python so101_session1.py
+Runs the checks, then saves so101_workspace.png. Needs numpy and matplotlib.
+
+Starter file and checks generated with Claude (AI); both functions written by Anshul Lall.
 Numbers come from the SO-101 model in github.com/TheRobotStudio/SO-ARM100.
 """
 import numpy as np
@@ -17,7 +21,6 @@ C1, C2, C3 = 0.0892, 0.0981, 0.0671            # joint to centre of mass, m
 
 def tip_position(t1, t2, t3):
     """Joint angles in DEGREES -> (across, up) of the fingertip from the shoulder, in m."""
-    # TODO 1
     #  a) numpy's cos and sin want radians: np.radians(...)
     #  b) angle of each link from level: t1, then t1+t2, then t1+t2+t3
     #  c) across = sum of length*cos, up = sum of length*sin
@@ -34,7 +37,6 @@ def tip_position(t1, t2, t3):
 
 def shoulder_torque(t1, t2, t3, payload):
     """Torque in N*m the shoulder needs to hold the arm still. payload is in kg."""
-    # TODO 2
     #  torque = sum of  mass * G * (horizontal distance from the shoulder)
     #  Four masses: three links, each at its centre of mass, plus the payload at the tip.
     #  Link 2's centre of mass is at  L1*cos(angle1) + C2*cos(angle2).  Link 3 goes one further.
